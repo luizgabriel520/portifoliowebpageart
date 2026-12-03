@@ -42,6 +42,7 @@ type Project = {
   image?: string;
   imageAlt?: string;
   isPrivate?: boolean;
+  art?: 'pastel';
 };
 
 const WHATSAPP_URL = 'https://wa.me/5567999252257';
@@ -115,12 +116,19 @@ const projects: Project[] = [
     imageAlt: 'Interior de uma loja de moda masculina para a apresentação da NG Store',
   },
   {
-    name: 'Sabor Digital',
-    category: 'Projeto digital de gastronomia',
-    description: 'Cardápio digital para uma experiência mais simples e apetitosa.',
-    url: 'https://sabor-digital-ashy.vercel.app/',
-    image: 'https://images.unsplash.com/photo-1574071318508-1cdbab80d002?w=1000&h=750&fit=crop&q=80',
-    imageAlt: 'Pizza artesanal representando o projeto de cardápio Sabor Digital',
+    name: 'Bella Napoli',
+    category: 'Site para pizzaria artesanal',
+    description: 'Cardápio por especialidades, galeria e pedido direto pelo WhatsApp.',
+    url: 'https://bellanapolipizzaria26.netlify.app/',
+    image: 'https://bellanapolipizzaria26.netlify.app/assets/hero-pizza.jpg',
+    imageAlt: 'Pizza artesanal com queijo derretido diante do forno a lenha, do site Bella Napoli',
+  },
+  {
+    name: 'Pastel da Casa',
+    category: 'Site com cardápio e carrinho',
+    description: 'Cardápio de pastéis com carrinho e envio do pedido pelo WhatsApp.',
+    url: 'https://pasteldacasacg.netlify.app/',
+    art: 'pastel',
   },
   {
     name: 'Estuda PMMS',
@@ -322,6 +330,7 @@ function App() {
                     </div>
                   ) : (
                     <a href={project.url} target="_blank" rel="noreferrer" className="project-preview" aria-label={`Abrir projeto ${project.name}`}>
+                      {project.art === 'pastel' && <div className="project-art project-art-pastel" aria-hidden="true"><span>PASTEL DA CASA</span><strong>Sabor caseiro,<br />feito com carinho.</strong><small>Cardápio · Carrinho · WhatsApp</small></div>}
                       {project.image && <img src={project.image} alt={project.imageAlt ?? `Imagem do projeto ${project.name}`} loading="lazy" />}
                       <span className="preview-overlay"><ExternalLink size={18} /> Abrir projeto</span>
                     </a>
